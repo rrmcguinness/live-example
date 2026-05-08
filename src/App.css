@@ -1,0 +1,191 @@
+:root {
+  --bg-color: #0f172a;
+  --card-bg: rgba(30, 41, 59, 0.7);
+  --text-color: #f8fafc;
+  --accent-color: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --success-color: #4ade80;
+  --error-color: #ef4444;
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  width: 90vw;
+  max-width: 800px;
+  height: 85vh;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.status-badge.disconnected { color: #94a3b8; }
+.status-badge.connecting { color: #fb923c; }
+.status-badge.connected { 
+  color: var(--success-color);
+  box-shadow: 0 0 10px var(--success-color);
+}
+.status-badge.error { color: var(--error-color); }
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.75rem 2rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+}
+
+.btn-connect {
+  background: var(--accent-color);
+  color: #0f172a;
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.btn-connect:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px var(--accent-color);
+}
+
+.btn-disconnect {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+.btn-disconnect:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: var(--error-color);
+  color: var(--error-color);
+}
+
+.transcript-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden;
+}
+
+.transcript-container h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #94a3b8;
+}
+
+.log-window {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.log-message {
+  padding: 0.75rem;
+  border-radius: 8px;
+  max-width: 80%;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+.log-message.received {
+  background: rgba(56, 189, 248, 0.1);
+  border-left: 3px solid var(--accent-color);
+  align-self: flex-start;
+}
+
+.log-message.sent {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid #94a3b8;
+  align-self: flex-end;
+}
+
+.empty-log {
+  color: #64748b;
+  text-align: center;
+  margin: auto;
+  font-style: italic;
+}
+
+/* Custom Scrollbar */
+.log-window::-webkit-scrollbar {
+  width: 6px;
+}
+
+.log-window::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.log-window::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.log-window::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
